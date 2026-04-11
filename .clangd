@@ -1,0 +1,26 @@
+# Point clangd at the debug preset's compile_commands.json.
+# Uses a platform-specific build dir to match CMakePresets.json.
+CompileFlags:
+  CompilationDatabase: build/linux-debug
+
+Diagnostics:
+  # Treat clang-tidy warnings as hints, not errors, in the editor
+  ClangTidy:
+    Add:
+      - modernize-*
+      - readability-*
+      - performance-*
+      - bugprone-*
+      - cppcoreguidelines-*
+    Remove:
+      - modernize-use-trailing-return-type  # style preference
+      - cppcoreguidelines-avoid-magic-numbers
+      - readability-magic-numbers
+
+InlayHints:
+  Enabled: true
+  ParameterNames: true
+  DeducedTypes: true
+
+Hover:
+  ShowAKA: true

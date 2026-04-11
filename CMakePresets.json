@@ -1,0 +1,129 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": { "major": 3, "minor": 25, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
+    },
+
+    { "name": "linux-base",   "hidden": true, "inherits": "base",
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Linux" },
+      "toolchainFile": "$env{HOME}/vcpkg/scripts/buildsystems/vcpkg.cmake",
+      "cacheVariables": { "CMAKE_MAKE_PROGRAM": "/usr/bin/ninja" }
+    },
+    { "name": "macos-base",   "hidden": true, "inherits": "base",
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Darwin" },
+      "toolchainFile": "$env{HOME}/vcpkg/scripts/buildsystems/vcpkg.cmake"
+    },
+    { "name": "windows-base", "hidden": true, "inherits": "base",
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" },
+      "toolchainFile": "$env{USERPROFILE}/vcpkg/scripts/buildsystems/vcpkg.cmake"
+    },
+
+    { "name": "linux-debug", "displayName": "Linux Debug",
+      "inherits": "linux-base",
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Linux" },
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+    },
+    { "name": "linux-release", "displayName": "Linux Release",
+      "inherits": "linux-base",
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Linux" },
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_INTERPROCEDURAL_OPTIMIZATION": "ON"
+      }
+    },
+    { "name": "linux-relwithdebinfo", "displayName": "Linux RelWithDebInfo",
+      "inherits": "linux-base",
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Linux" },
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "RelWithDebInfo" }
+    },
+    { "name": "linux-asan", "displayName": "Linux Debug + ASan/UBSan",
+      "inherits": "linux-debug",
+      "cacheVariables": {
+        "CMAKE_CXX_FLAGS": "-fsanitize=address,undefined -fno-omit-frame-pointer"
+      }
+    },
+    { "name": "linux-tsan", "displayName": "Linux Debug + TSan",
+      "inherits": "linux-debug",
+      "cacheVariables": { "CMAKE_CXX_FLAGS": "-fsanitize=thread" }
+    },
+
+    { "name": "macos-debug", "displayName": "macOS Debug",
+      "inherits": "macos-base",
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Darwin" },
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+    },
+    { "name": "macos-release", "displayName": "macOS Release",
+      "inherits": "macos-base",
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Darwin" },
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_INTERPROCEDURAL_OPTIMIZATION": "ON"
+      }
+    },
+    { "name": "macos-relwithdebinfo", "displayName": "macOS RelWithDebInfo",
+      "inherits": "macos-base",
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Darwin" },
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "RelWithDebInfo" }
+    },
+    { "name": "macos-asan", "displayName": "macOS Debug + ASan/UBSan",
+      "inherits": "macos-debug",
+      "cacheVariables": {
+        "CMAKE_CXX_FLAGS": "-fsanitize=address,undefined -fno-omit-frame-pointer"
+      }
+    },
+
+    { "name": "windows-debug", "displayName": "Windows Debug (MSVC)",
+      "inherits": "windows-base",
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" },
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+    },
+    { "name": "windows-release", "displayName": "Windows Release (MSVC)",
+      "inherits": "windows-base",
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" },
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_INTERPROCEDURAL_OPTIMIZATION": "ON"
+      }
+    },
+    { "name": "windows-relwithdebinfo", "displayName": "Windows RelWithDebInfo (MSVC)",
+      "inherits": "windows-base",
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" },
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "RelWithDebInfo" }
+    },
+    { "name": "windows-asan", "displayName": "Windows Debug + ASan (MSVC)",
+      "inherits": "windows-debug",
+      "cacheVariables": { "CMAKE_CXX_FLAGS": "/fsanitize=address" }
+    }
+  ],
+  "buildPresets": [
+    { "name": "linux-debug",            "configurePreset": "linux-debug" },
+    { "name": "linux-release",          "configurePreset": "linux-release" },
+    { "name": "linux-relwithdebinfo",   "configurePreset": "linux-relwithdebinfo" },
+    { "name": "linux-asan",             "configurePreset": "linux-asan" },
+    { "name": "linux-tsan",             "configurePreset": "linux-tsan" },
+
+    { "name": "macos-debug",            "configurePreset": "macos-debug" },
+    { "name": "macos-release",          "configurePreset": "macos-release" },
+    { "name": "macos-relwithdebinfo",   "configurePreset": "macos-relwithdebinfo" },
+    { "name": "macos-asan",             "configurePreset": "macos-asan" },
+
+    { "name": "windows-debug",          "configurePreset": "windows-debug" },
+    { "name": "windows-release",        "configurePreset": "windows-release" },
+    { "name": "windows-relwithdebinfo", "configurePreset": "windows-relwithdebinfo" },
+    { "name": "windows-asan",           "configurePreset": "windows-asan" }
+  ],
+  "testPresets": [
+    { "name": "linux-debug",   "configurePreset": "linux-debug",   "output": { "outputOnFailure": true } },
+    { "name": "linux-asan",    "configurePreset": "linux-asan",    "output": { "outputOnFailure": true } },
+    { "name": "macos-debug",   "configurePreset": "macos-debug",   "output": { "outputOnFailure": true } },
+    { "name": "windows-debug", "configurePreset": "windows-debug", "output": { "outputOnFailure": true } }
+  ]
+}

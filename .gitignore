@@ -1,0 +1,116 @@
+# ── Build output ──────────────────────────────────────────────────────────────
+build/
+out/
+cmake-build-*/
+
+# ── vcpkg ────────────────────────────────────────────────────────────────────
+vcpkg_installed/
+
+# ── Generated ────────────────────────────────────────────────────────────────
+compile_commands.json
+
+# ── VS Code ───────────────────────────────────────────────────────────────────
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/tasks.json
+*.code-workspace
+
+# ── CLion / JetBrains ─────────────────────────────────────────────────────────
+.idea/
+*.iml
+*.iws
+*.ipr
+cmake-build-debug/
+cmake-build-release/
+
+# ── Visual Studio ─────────────────────────────────────────────────────────────
+*.sln
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+.vs/
+x64/
+x86/
+[Dd]ebug/
+[Rr]elease/
+ipch/
+*.aps
+*.ncb
+*.opendb
+*.opensdf
+*.sdf
+*.cachefile
+*.VC.db
+*.VC.opendb
+
+# ── Xcode ─────────────────────────────────────────────────────────────────────
+*.xcodeproj/
+*.xcworkspace/
+DerivedData/
+*.pbxuser
+!default.pbxuser
+*.mode1v3
+!default.mode1v3
+*.mode2v3
+!default.mode2v3
+*.perspectivev3
+!default.perspectivev3
+xcuserdata/
+
+# ── Vim ───────────────────────────────────────────────────────────────────────
+*.swp
+*.swo
+*~
+.netrwhist
+tags
+.tags
+Session.vim
+.vim/
+
+# ── Emacs ────────────────────────────────────────────────────────────────────
+*~
+\#*\#
+.\#*
+*.elc
+auto-save-list
+tramp
+.\#*
+.dir-locals.el
+
+# ── Sublime Text ─────────────────────────────────────────────────────────────
+*.sublime-project
+*.sublime-workspace
+
+# ── Eclipse / CDT ────────────────────────────────────────────────────────────
+.project
+.cproject
+.settings/
+
+# ── macOS ─────────────────────────────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# ── Windows ───────────────────────────────────────────────────────────────────
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ── Linux ─────────────────────────────────────────────────────────────────────
+.directory
+.Trash-*
+
+# ── Misc ──────────────────────────────────────────────────────────────────────
+*.log
+*.orig
+*.bak
