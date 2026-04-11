@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.25)
 
 project(
-  myproject
+  viberg
   VERSION 0.1.0
   DESCRIPTION "A modern C++ project"
   LANGUAGES CXX

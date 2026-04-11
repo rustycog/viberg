@@ -1,8 +1,8 @@
-#include "mylib/mylib.hpp"
+#include "viberg/viberg.hpp"
 
 #include <spdlog/spdlog.h>
 
 int main() {
-    spdlog::info("{}", mylib::greet("world"));
+    spdlog::info("{}", viberg::greet("world"));
     return 0;
 }

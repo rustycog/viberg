@@ -1,10 +1,10 @@
 find_package(Catch2 3 REQUIRED)
 
-add_executable(tests test_mylib.cpp)
+add_executable(tests test_viberg.cpp)
 
 target_link_libraries(tests
   PRIVATE
-    myproject::mylib
+    viberg::viberg
     Catch2::Catch2WithMain
 )
 

@@ -2,9 +2,9 @@
 
 #include <string_view>
 
-namespace mylib {
+namespace viberg {
 
 /// Returns a greeting string.
 [[nodiscard]] auto greet(std::string_view name) -> std::string;
 
-} // namespace mylib
+} // namespace viberg
