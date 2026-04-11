@@ -1,5 +1,8 @@
-find_package(fmt     CONFIG REQUIRED)
-find_package(spdlog  CONFIG REQUIRED)
+find_package(fmt        CONFIG REQUIRED)
+find_package(spdlog     CONFIG REQUIRED)
+find_package(SFML       CONFIG REQUIRED COMPONENTS Network Audio Graphics Window System)
+find_package(imgui      CONFIG REQUIRED)
+find_package(ImGui-SFML CONFIG REQUIRED)
 
 # ── Library ───────────────────────────────────────────────────────────────────
 add_library(viberg viberg.cpp)
@@ -23,4 +26,16 @@ target_link_libraries(viberg_app
   PRIVATE
     viberg::viberg
     spdlog::spdlog
+    SFML::Network
+    SFML::Audio
+    SFML::Graphics
+    SFML::Window
+    SFML::System
+    imgui::imgui
+    ImGui-SFML::ImGui-SFML
+)
+
+add_custom_command(TARGET viberg_app POST_BUILD
+  COMMAND ${CMAKE_COMMAND} -E copy_directory
+    ${PROJECT_SOURCE_DIR}/assets $<TARGET_FILE_DIR:viberg_app>/assets
 )

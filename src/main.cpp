@@ -1,8 +1,49 @@
 #include "viberg/viberg.hpp"
 
+#include <SFML/Graphics.hpp>
+#include <imgui-SFML.h>
+#include <imgui.h>
 #include <spdlog/spdlog.h>
+
+#include <filesystem>
 
 int main() {
     spdlog::info("{}", viberg::greet("world"));
+
+    const std::filesystem::path exeDir = std::filesystem::canonical("/proc/self/exe").parent_path();
+    const std::string fontPath = (exeDir / "assets/fonts/Monocraft.ttc").string();
+
+    sf::RenderWindow window(sf::VideoMode({1280, 720}), "viberg");
+    window.setFramerateLimit(60);
+
+    if (!ImGui::SFML::Init(window)) {
+        spdlog::error("Failed to initialise ImGui-SFML");
+        return 1;
+    }
+
+    ImGuiIO& io = ImGui::GetIO();
+    io.Fonts->Clear();
+    io.Fonts->AddFontFromFileTTF(fontPath.c_str(), 16.f);
+
+    sf::Clock clock;
+    while (window.isOpen()) {
+        while (const std::optional event = window.pollEvent()) {
+            ImGui::SFML::ProcessEvent(window, *event);
+            if (event->is<sf::Event::Closed>())
+                window.close();
+        }
+
+        ImGui::SFML::Update(window, clock.restart());
+
+        ImGui::Begin("viberg");
+        ImGui::Text("%s", viberg::greet("world").c_str());
+        ImGui::End();
+
+        window.clear();
+        ImGui::SFML::Render(window);
+        window.display();
+    }
+
+    ImGui::SFML::Shutdown();
     return 0;
 }

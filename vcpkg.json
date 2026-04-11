@@ -8,7 +8,10 @@
     {
       "name": "spdlog",
       "features": ["fmt"]
-    }
+    },
+    "sfml",
+    "imgui",
+    "imgui-sfml"
   ],
   "builtin-baseline": "bb4f525cbddd409bdc714ee3043b15ff7766af59"
 }
