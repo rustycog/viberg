@@ -25,6 +25,17 @@ PlayScene::PlayScene(SceneManager& manager, sf::Font& font)
     spdlog::info("PlayScene initialized");
 }
 
+namespace {
+
+void parseColor(const nlohmann::json& arr, int& r, int& g, int& b) {
+    if (!arr.is_array() || arr.size() < 3) return;
+    if (arr[0].is_number_integer()) r = arr[0].get<int>();
+    if (arr[1].is_number_integer()) g = arr[1].get<int>();
+    if (arr[2].is_number_integer()) b = arr[2].get<int>();
+}
+
+} // namespace
+
 void PlayScene::loadConfig(const std::string& path) {
     std::ifstream inFile(path);
     if (!inFile.is_open()) {
@@ -32,82 +43,68 @@ void PlayScene::loadConfig(const std::string& path) {
         return;
     }
 
-    nlohmann::json j;
-    inFile >> j;
+    try {
+        nlohmann::json j;
+        inFile >> j;
 
-    if (j.contains("window")) {
-        const auto& w = j["window"];
-        windowSize_ = {w.value("width", 1280U), w.value("height", 720U)};
-        framerate_ = w.value("framerate", 60);
-        // fullscreen is ignored — window is owned by main.cpp
-    }
+        if (j.contains("window")) {
+            const auto& w = j["window"];
+            windowSize_ = {w.value("width", 1280U), w.value("height", 720U)};
+            framerate_ = w.value("framerate", 60);
+        }
 
-    if (j.contains("player")) {
-        const auto& p = j["player"];
-        playerCfg_.shapeRadius = p.value("shapeRadius", 32);
-        playerCfg_.collisionRadius = p.value("collisionRadius", 32);
-        playerCfg_.speed = p.value("speed", 5.F);
-        if (p.contains("fillColor")) {
-            const auto& c = p["fillColor"];
-            playerCfg_.fillR = c.at(0).get<int>();
-            playerCfg_.fillG = c.at(1).get<int>();
-            playerCfg_.fillB = c.at(2).get<int>();
+        if (j.contains("player")) {
+            const auto& p = j["player"];
+            playerCfg_.shapeRadius = p.value("shapeRadius", playerCfg_.shapeRadius);
+            playerCfg_.collisionRadius = p.value("collisionRadius", playerCfg_.collisionRadius);
+            playerCfg_.speed = p.value("speed", playerCfg_.speed);
+            parseColor(p.value("fillColor", nlohmann::json{}), playerCfg_.fillR,
+                       playerCfg_.fillG, playerCfg_.fillB);
+            parseColor(p.value("outlineColor", nlohmann::json{}), playerCfg_.outlineR,
+                       playerCfg_.outlineG, playerCfg_.outlineB);
+            playerCfg_.outlineThickness =
+                p.value("outlineThickness", playerCfg_.outlineThickness);
+            playerCfg_.vertices = p.value("vertices", playerCfg_.vertices);
         }
-        if (p.contains("outlineColor")) {
-            const auto& c = p["outlineColor"];
-            playerCfg_.outlineR = c.at(0).get<int>();
-            playerCfg_.outlineG = c.at(1).get<int>();
-            playerCfg_.outlineB = c.at(2).get<int>();
-        }
-        playerCfg_.outlineThickness = p.value("outlineThickness", 4);
-        playerCfg_.vertices = p.value("vertices", 8);
-    }
 
-    if (j.contains("enemy")) {
-        const auto& e = j["enemy"];
-        enemyCfg_.shapeRadius = e.value("shapeRadius", 32);
-        enemyCfg_.collisionRadius = e.value("collisionRadius", 32);
-        enemyCfg_.speedMin = e.value("speedMin", 2.F);
-        enemyCfg_.speedMax = e.value("speedMax", 9.F);
-        if (e.contains("outlineColor")) {
-            const auto& c = e["outlineColor"];
-            enemyCfg_.outlineR = c.at(0).get<int>();
-            enemyCfg_.outlineG = c.at(1).get<int>();
-            enemyCfg_.outlineB = c.at(2).get<int>();
+        if (j.contains("enemy")) {
+            const auto& e = j["enemy"];
+            enemyCfg_.shapeRadius = e.value("shapeRadius", enemyCfg_.shapeRadius);
+            enemyCfg_.collisionRadius = e.value("collisionRadius", enemyCfg_.collisionRadius);
+            enemyCfg_.speedMin = e.value("speedMin", enemyCfg_.speedMin);
+            enemyCfg_.speedMax = e.value("speedMax", enemyCfg_.speedMax);
+            parseColor(e.value("outlineColor", nlohmann::json{}), enemyCfg_.outlineR,
+                       enemyCfg_.outlineG, enemyCfg_.outlineB);
+            enemyCfg_.outlineThickness =
+                e.value("outlineThickness", enemyCfg_.outlineThickness);
+            enemyCfg_.verticesMin = e.value("verticesMin", enemyCfg_.verticesMin);
+            enemyCfg_.verticesMax = e.value("verticesMax", enemyCfg_.verticesMax);
+            enemyCfg_.lifespan = e.value("lifespan", enemyCfg_.lifespan);
+            enemyCfg_.spawnInterval = e.value("spawnInterval", enemyCfg_.spawnInterval);
         }
-        enemyCfg_.outlineThickness = e.value("outlineThickness", 2);
-        enemyCfg_.verticesMin = e.value("verticesMin", 3);
-        enemyCfg_.verticesMax = e.value("verticesMax", 8);
-        enemyCfg_.lifespan = e.value("lifespan", 90);
-        enemyCfg_.spawnInterval = e.value("spawnInterval", 90);
-    }
 
-    if (j.contains("bullet")) {
-        const auto& b = j["bullet"];
-        bulletCfg_.shapeRadius = b.value("shapeRadius", 10);
-        bulletCfg_.collisionRadius = b.value("collisionRadius", 10);
-        bulletCfg_.speed = b.value("speed", 20.F);
-        if (b.contains("fillColor")) {
-            const auto& c = b["fillColor"];
-            bulletCfg_.fillR = c.at(0).get<int>();
-            bulletCfg_.fillG = c.at(1).get<int>();
-            bulletCfg_.fillB = c.at(2).get<int>();
+        if (j.contains("bullet")) {
+            const auto& b = j["bullet"];
+            bulletCfg_.shapeRadius = b.value("shapeRadius", bulletCfg_.shapeRadius);
+            bulletCfg_.collisionRadius = b.value("collisionRadius", bulletCfg_.collisionRadius);
+            bulletCfg_.speed = b.value("speed", bulletCfg_.speed);
+            parseColor(b.value("fillColor", nlohmann::json{}), bulletCfg_.fillR,
+                       bulletCfg_.fillG, bulletCfg_.fillB);
+            parseColor(b.value("outlineColor", nlohmann::json{}), bulletCfg_.outlineR,
+                       bulletCfg_.outlineG, bulletCfg_.outlineB);
+            bulletCfg_.outlineThickness =
+                b.value("outlineThickness", bulletCfg_.outlineThickness);
+            bulletCfg_.vertices = b.value("vertices", bulletCfg_.vertices);
+            bulletCfg_.lifespan = b.value("lifespan", bulletCfg_.lifespan);
         }
-        if (b.contains("outlineColor")) {
-            const auto& c = b["outlineColor"];
-            bulletCfg_.outlineR = c.at(0).get<int>();
-            bulletCfg_.outlineG = c.at(1).get<int>();
-            bulletCfg_.outlineB = c.at(2).get<int>();
-        }
-        bulletCfg_.outlineThickness = b.value("outlineThickness", 2);
-        bulletCfg_.vertices = b.value("vertices", 20);
-        bulletCfg_.lifespan = b.value("lifespan", 30);
+
+        spdlog::info("Config loaded from {}", path);
+    } catch (const nlohmann::json::exception& ex) {
+        spdlog::warn("Malformed config file: {} — using defaults ({})", path, ex.what());
     }
 
     enemySpawnIntervalSecs_ =
         static_cast<float>(enemyCfg_.spawnInterval) / static_cast<float>(framerate_);
-
-    spdlog::info("Config loaded from {}", path);
 }
 
 void PlayScene::handleEvent(const sf::Event& event) {
