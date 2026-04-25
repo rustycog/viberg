@@ -21,7 +21,7 @@ target_link_libraries(viberg
 )
 
 # ── Executable ────────────────────────────────────────────────────────────────
-add_executable(viberg_app main.cpp)
+add_executable(viberg_app main.cpp menu_scene.cpp demo_scene.cpp settings_scene.cpp)
 target_link_libraries(viberg_app
   PRIVATE
     viberg::viberg

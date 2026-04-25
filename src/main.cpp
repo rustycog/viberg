@@ -1,3 +1,5 @@
+#include "menu_scene.hpp"
+
 #include "viberg/viberg.hpp"
 
 #include <SFML/Graphics.hpp>
@@ -23,23 +25,34 @@ int main() {
 
     ImGuiIO& io = ImGui::GetIO();
     io.Fonts->Clear();
-    io.Fonts->AddFontFromFileTTF(fontPath.c_str(), 16.f);
+    io.Fonts->AddFontFromFileTTF(fontPath.c_str(), 16.F);
+
+    sf::Font font;
+    if (!font.openFromFile(fontPath)) {
+        spdlog::error("Failed to load font: {}", fontPath);
+        return 1;
+    }
+
+    SceneManager sceneManager;
+    sceneManager.changeScene(std::make_unique<MenuScene>(sceneManager, font));
 
     sf::Clock clock;
-    while (window.isOpen()) {
+    while (window.isOpen() && !sceneManager.quitRequested()) {
         while (const std::optional event = window.pollEvent()) {
             ImGui::SFML::ProcessEvent(window, *event);
-            if (event->is<sf::Event::Closed>())
+            if (event->is<sf::Event::Closed>()) {
                 window.close();
+                break;
+            }
+            sceneManager.handleEvent(*event);
         }
 
-        ImGui::SFML::Update(window, clock.restart());
+        sf::Time delta = clock.restart();
+        ImGui::SFML::Update(window, delta);
+        sceneManager.update(delta);
 
-        ImGui::Begin("viberg");
-        ImGui::Text("%s", viberg::greet("world").c_str());
-        ImGui::End();
+        sceneManager.render(window);
 
-        window.clear();
         ImGui::SFML::Render(window);
         window.display();
     }
