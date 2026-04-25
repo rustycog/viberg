@@ -7,6 +7,7 @@
 #include <array>
 #include <cstddef>
 #include <string>
+#include <vector>
 
 class MenuScene : public Scene {
 public:
@@ -19,4 +20,7 @@ public:
 private:
     static constexpr std::array<const char*, 3> items_{"Play", "Settings", "Quit"};
     std::size_t selected_{0};
+    std::vector<sf::FloatRect> itemBounds_;
+
+    void activateSelected();
 };

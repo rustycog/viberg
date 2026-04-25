@@ -1,0 +1,39 @@
+{
+  "window": {
+    "width": 1280,
+    "height": 720,
+    "framerate": 60,
+    "fullscreen": false
+  },
+  "player": {
+    "shapeRadius": 32,
+    "collisionRadius": 32,
+    "speed": 5.0,
+    "fillColor": [5, 5, 5],
+    "outlineColor": [255, 0, 0],
+    "outlineThickness": 4,
+    "vertices": 8
+  },
+  "enemy": {
+    "shapeRadius": 32,
+    "collisionRadius": 32,
+    "speedMin": 2.0,
+    "speedMax": 9.0,
+    "outlineColor": [0, 255, 0],
+    "outlineThickness": 2,
+    "verticesMin": 3,
+    "verticesMax": 8,
+    "lifespan": 90,
+    "spawnInterval": 90
+  },
+  "bullet": {
+    "shapeRadius": 10,
+    "collisionRadius": 10,
+    "speed": 20.0,
+    "fillColor": [255, 255, 255],
+    "outlineColor": [255, 255, 255],
+    "outlineThickness": 2,
+    "vertices": 20,
+    "lifespan": 30
+  }
+}

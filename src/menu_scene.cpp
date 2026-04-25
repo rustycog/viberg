@@ -1,8 +1,26 @@
 #include "menu_scene.hpp"
-#include "demo_scene.hpp"
+#include "play_scene.hpp"
 #include "settings_scene.hpp"
 
 void MenuScene::handleEvent(const sf::Event& event) {
+    if (const auto* mouse = event.getIf<sf::Event::MouseMoved>()) {
+        const sf::Vector2f mpos(mouse->position);
+        for (std::size_t i = 0; i < itemBounds_.size(); ++i) {
+            if (itemBounds_[i].contains(mpos)) {
+                selected_ = i;
+                break;
+            }
+        }
+        return;
+    }
+
+    if (const auto* mouse = event.getIf<sf::Event::MouseButtonPressed>()) {
+        if (mouse->button == sf::Mouse::Button::Left) {
+            activateSelected();
+        }
+        return;
+    }
+
     const auto* key = event.getIf<sf::Event::KeyPressed>();
     if (key == nullptr) { return; }
 
@@ -17,19 +35,23 @@ void MenuScene::handleEvent(const sf::Event& event) {
         break;
     case sf::Keyboard::Key::Enter:
     case sf::Keyboard::Key::Space:
-        switch (selected_) {
-        case 0:
-            manager_.changeScene(std::make_unique<DemoScene>(manager_, font_));
-            break;
-        case 1:
-            manager_.changeScene(std::make_unique<SettingsScene>(manager_, font_));
-            break;
-        case 2:
-            manager_.requestQuit();
-            break;
-        }
+        activateSelected();
         break;
     default:
+        break;
+    }
+}
+
+void MenuScene::activateSelected() {
+    switch (selected_) {
+    case 0:
+        manager_.changeScene(std::make_unique<PlayScene>(manager_, font_));
+        break;
+    case 1:
+        manager_.changeScene(std::make_unique<SettingsScene>(manager_, font_));
+        break;
+    case 2:
+        manager_.requestQuit();
         break;
     }
 }
@@ -53,6 +75,7 @@ void MenuScene::render(sf::RenderWindow& window) {
 
     const float startY = 340.F;
     const float spacing = 60.F;
+    itemBounds_.resize(items_.size());
     for (std::size_t i = 0; i < items_.size(); ++i) {
         sf::Text item(font_, items_[i], 32);
         {
@@ -61,6 +84,7 @@ void MenuScene::render(sf::RenderWindow& window) {
             item.setPosition({cx, startY + static_cast<float>(i) * spacing});
         }
         item.setFillColor(i == selected_ ? sf::Color::Yellow : sf::Color(180, 180, 180));
+        itemBounds_[i] = item.getGlobalBounds();
         window.draw(item);
     }
 }
