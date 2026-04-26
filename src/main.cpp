@@ -51,6 +51,11 @@ int main() {
         ImGui::SFML::Update(window, delta);
         sceneManager.update(delta);
 
+        sf::Vector2u winSize = window.getSize();
+        sf::View view(sf::FloatRect({0.F, 0.F},
+                                    {static_cast<float>(winSize.x), static_cast<float>(winSize.y)}));
+        window.setView(view);
+
         sceneManager.render(window);
 
         ImGui::SFML::Render(window);

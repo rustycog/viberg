@@ -63,17 +63,18 @@ void MenuScene::render(sf::RenderWindow& window) {
 
     const auto winSize = window.getSize();
     const float cx = static_cast<float>(winSize.x) / 2.F;
+    const float cy = static_cast<float>(winSize.y) / 2.F;
 
     sf::Text title(font_, "VIBERG", 48);
     {
         const auto b = title.getLocalBounds();
         title.setOrigin({b.position.x + b.size.x / 2.F, b.position.y + b.size.y / 2.F});
-        title.setPosition({cx, 150.F});
+        title.setPosition({cx, cy - 210.F});
         title.setFillColor(sf::Color::White);
     }
     window.draw(title);
 
-    const float startY = 340.F;
+    const float startY = cy - 20.F;
     const float spacing = 60.F;
     itemBounds_.resize(items_.size());
     for (std::size_t i = 0; i < items_.size(); ++i) {
