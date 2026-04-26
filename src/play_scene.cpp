@@ -198,6 +198,8 @@ void PlayScene::update(sf::Time /*delta*/) {
 }
 
 void PlayScene::render(sf::RenderWindow& window) {
+    windowSize_ = window.getSize();
+
     window.clear();
 
     for (auto& e : entities_.getEntities()) {
